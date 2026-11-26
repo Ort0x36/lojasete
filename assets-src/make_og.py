@@ -1,4 +1,4 @@
-"""Gera ../og-image.png (1200x630), a prévia do link no WhatsApp. Uso: python3 make_og.py"""
+"""Gera ../og-image.jpg (1200x630), a prévia do link no WhatsApp. Uso: python3 make_og.py"""
 import pathlib, importlib.util, json
 from playwright.sync_api import sync_playwright
 HERE = pathlib.Path(__file__).resolve().parent
@@ -27,13 +27,12 @@ h1 em{display:block;font:600 italic 74px/1.05 "Cormorant Garamond";text-transfor
 <h1>Moda para<em>a família inteira</em></h1>
 <div class="chips"><span class="chip c1">Feminino · Masculino · Infantil · Bebê</span></div>
 <div class="chips" style="margin-top:12px"><span class="chip c2"><svg viewBox="0 0 24 24" fill="#E0C48C"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg>Monte sua sacola pelo WhatsApp</span></div></div>
-<div class="arch"><svg class="deco" viewBox="0 0 380 534" fill="none" stroke="#7A6250" stroke-width="1.4"><path d="M50 534V250a140 140 0 0 1 280 0v284"/><path d="M95 534V262a95 95 0 0 1 190 0v272"/><path d="M0 450h380"/></svg><div class="pc" id="pc"></div></div>
+<div class="arch"><img src="FOTO" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0"></div>
 <script>PECAS_JS</script>
-<script>document.getElementById("pc").innerHTML=peca("vestidoLongo",{tinta:"#E0C48C",papel:"#5B4636",fill:"#5B4636",destaque:"#F5EFE6"});</script>
-</body></html>""".replace("LOGO", logo).replace("PECAS_JS", pecas)
+</body></html>""".replace("LOGO", logo).replace("PECAS_JS", pecas).replace("FOTO", (HERE / "og-foto.jpg").as_uri())
 tmp = HERE / "og-image.html"; tmp.write_text(HTML, encoding="utf-8")
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1200, "height": 630})
     pg.goto(tmp.as_uri()); pg.wait_for_load_state("networkidle"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(500)
-    pg.screenshot(path=str(HERE.parent / "og-image.png")); b.close()
-print("og-image.png", (HERE.parent / "og-image.png").stat().st_size // 1024, "KB")
+    pg.screenshot(path=str(HERE.parent / "og-image.jpg"), type="jpeg", quality=86); b.close()
+print("og-image.jpg", (HERE.parent / "og-image.jpg").stat().st_size // 1024, "KB")

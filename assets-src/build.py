@@ -3,7 +3,7 @@ import json, pathlib, importlib.util
 HERE = pathlib.Path(__file__).resolve().parent
 SITE_DIR = HERE.parent
 SITE = "https://lojasete.vercel.app/"
-OG_VER = 1
+OG_VER = 2
 PREVIEW = True
 
 spec = importlib.util.spec_from_file_location("logo_build", HERE / "logo_build.py")
@@ -25,7 +25,7 @@ estrela = '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8
 meia = '<svg viewBox="0 0 24 24"><defs><clipPath id="h"><rect width="17" height="24"/></clipPath></defs><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#D8CAB5"/><path clip-path="url(#h)" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#B8924A"/></svg>'
 
 jsonld = {"@context": "https://schema.org", "@type": "ClothingStore", "name": "Loja Sete Modas",
-  "url": SITE, "image": SITE + "og-image.png", "telephone": "+55 11 97433-3777",
+  "url": SITE, "image": SITE + "og-image.jpg", "telephone": "+55 11 97433-3777",
   "address": {"@type": "PostalAddress", "streetAddress": "Rua Dr. João Carlos de Azevedo, 71A", "addressLocality": "Mauá",
               "addressRegion": "SP", "postalCode": "09341-260", "addressCountry": "BR"},
   "sameAs": ["https://www.instagram.com/lojasetemodas_/"],

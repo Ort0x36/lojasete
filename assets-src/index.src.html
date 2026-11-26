@@ -13,12 +13,12 @@
 <meta property="og:title" content="Loja Sete Modas | Moda para a família inteira em Mauá">
 <meta property="og:description" content="Vestidos, saias, moda masculina, infantil e bebê. Monte sua sacola e finalize pelo WhatsApp.">
 <meta property="og:url" content="{{SITE}}">
-<meta property="og:image" content="{{SITE}}og-image.png?v={{OG_VER}}">
+<meta property="og:image" content="{{SITE}}og-image.jpg?v={{OG_VER}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Loja Sete Modas, Centro de Mauá">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{{SITE}}og-image.png?v={{OG_VER}}">
+<meta name="twitter:image" content="{{SITE}}og-image.jpg?v={{OG_VER}}">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,7 +90,7 @@ header .bt{min-height:44px;padding:0 18px;font-size:12px}
 .cover{position:relative;aspect-ratio:4/5.1;max-width:470px;justify-self:end;width:100%}
 .arch{position:absolute;inset:0;border-radius:999px 999px 26px 26px;background:var(--cafe);overflow:hidden}
 .arch .deco{position:absolute;inset:0;width:100%;height:100%}
-.arch .pc{position:absolute;left:50%;bottom:-4%;width:86%;transform:translateX(-50%)}
+.arch .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .selo{position:absolute;left:-46px;bottom:56px;width:152px;height:152px}
 .selo .rot{animation:gira 28s linear infinite;transform-origin:50% 50%}
 @keyframes gira{to{transform:rotate(360deg)}}
@@ -304,12 +304,11 @@ footer .legal{grid-column:1/-1;border-top:1px solid #2C2825;padding-top:20px;dis
     <p class="lead">Vestidos longos e midi, saias, blusas, moda masculina, infantil e bebê no Centro de Mauá. Escolha o que procura aqui, e a nossa equipe te mostra as peças pelo WhatsApp.</p>
     <div class="ctas"><a class="bt" href="#vitrine">{{IC_BAG}}Montar minha sacola</a><a class="bt o wal" href="#">{{IC_WA}}Chamar no WhatsApp</a></div>
    </div>
-   <div class="cover" aria-hidden="true">
+   <div class="cover">
     <div class="arch">
-     <svg class="deco" viewBox="0 0 400 510" preserveAspectRatio="xMidYMax slice" fill="none" stroke="#7A6250" stroke-width="1.2"><path d="M60 510V250a140 140 0 0 1 280 0v260"/><path d="M100 510V262a100 100 0 0 1 200 0v248"/><path d="M140 510V274a60 60 0 0 1 120 0v236"/><path d="M0 420h400"/></svg>
-     <div class="pc" id="capaPc"></div>
+     <picture><source srcset="img/capa.webp" type="image/webp"><img class="foto" src="img/capa.jpg" width="800" height="1020" alt="Mulher usando vestido longo azul com estampa floral e manga curta" fetchpriority="high"></picture>
     </div>
-    <svg class="selo" viewBox="0 0 200 200"><defs><path id="cir" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><circle cx="100" cy="100" r="98" fill="#0B0B0C"/><g class="rot"><text font-family="Montserrat" font-weight="600" font-size="12.5" letter-spacing="3.2" fill="#E0C48C"><textPath href="#cir">FEMININO · MASCULINO · INFANTIL · BEBÊ ·</textPath></text></g><g id="seloSimb"></g></svg>
+    <svg class="selo" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cir" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><circle cx="100" cy="100" r="98" fill="#0B0B0C"/><g class="rot"><text font-family="Montserrat" font-weight="600" font-size="12.5" letter-spacing="3.2" fill="#E0C48C"><textPath href="#cir">FEMININO · MASCULINO · INFANTIL · BEBÊ ·</textPath></text></g><g id="seloSimb"></g></svg>
    </div>
   </div>
   <ul class="lines">
@@ -501,7 +500,6 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 document.querySelectorAll(".wal").forEach(function(a){a.href=wa("Olá, Loja Sete! Vim pelo site e gostaria de atendimento.");a.target="_blank";a.rel="noopener";a.addEventListener("click",function(){track("whatsapp_click",{origem:"link"})})});
 
 // ---------- capa, selo, símbolos ----------
-$("#capaPc").innerHTML=peca("vestidoLongo",{tinta:OURO,papel:CAFE,fill:CAFE,destaque:PAPEL});
 $("#seloSimb").innerHTML='<g transform="translate(100 100) scale(.62) translate(-152 -104)">'+SIMB.replace(/currentColor/g,OURO)+'</g>';
 $("#ofSimb").innerHTML='<g transform="translate(60 62) scale(1.05) translate(-152 -104)">'+SIMB.replace(/currentColor/g,"#2A2520")+'</g>';
 
