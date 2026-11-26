@@ -2,7 +2,7 @@
 import json, pathlib, importlib.util
 HERE = pathlib.Path(__file__).resolve().parent
 SITE_DIR = HERE.parent
-SITE = "https://lojasetemodas.vercel.app/"   # trocar quando a Vercel der o domínio real
+SITE = "https://lojasete.vercel.app/"
 OG_VER = 1
 PREVIEW = True
 
